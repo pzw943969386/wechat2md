@@ -126,8 +126,9 @@ export class WechatScraper {
       filter: ["img"],
       replacement: function (_content: string, node: any) {
         const imgNode = node as unknown as CheerioElement;
-        const src = imgNode.attribs["data-src"] || imgNode.attribs["src"];
-        const alt = imgNode.attribs["alt"] || "";
+        const attribs = imgNode.attribs || {};
+        const src = attribs["data-src"] || attribs["src"];
+        const alt = attribs["alt"] || "";
         return src ? `![${alt}](${src})` : "";
       },
     });
