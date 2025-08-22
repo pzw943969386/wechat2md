@@ -132,6 +132,7 @@ export class WechatScraper {
         return src ? `![${alt}](${src})` : "";
       },
     });
+    
 
     turndownService.addRule("pre", {
       filter: "pre",
