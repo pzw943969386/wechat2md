@@ -1,15 +1,8 @@
 import { getServerSession } from "next-auth"
-import { DefaultSession } from "next-auth"
+import { authOptions } from "./auth.config"
 
-declare module "next-auth" {
-  interface Session {
-    accessToken?: string
-    user: {
-      id: string
-    } & DefaultSession["user"]
-  }
-}
+export { authOptions }
 
 export async function getAuthSession() {
-  return await getServerSession()
+  return await getServerSession(authOptions)
 }

@@ -2,11 +2,27 @@ import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import './globals.css'
-import AuthProvider from '@/components/auth-provider'
+import { AuthProvider } from '@/contexts/auth-context'
+import Header from '@/components/header'
 
 export const metadata: Metadata = {
-  title: '微信公众号转 Markdown',
+  title: '数据采集',
   description: '将微信公众号文章转换为 Markdown 格式',
+  manifest: '/manifest.json',
+  icons: {
+    icon: [
+      { url: '/favicon-16x16.svg', sizes: '16x16', type: 'image/svg+xml' },
+      { url: '/favicon-32x32.svg', sizes: '32x32', type: 'image/svg+xml' },
+      { url: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.svg',
+    shortcut: '/favicon.svg',
+  },
+  other: {
+    'apple-mobile-web-app-capable': 'yes',
+    'apple-mobile-web-app-status-bar-style': 'default',
+    'apple-mobile-web-app-title': '数据采集',
+  },
 }
 
 export default function RootLayout({
@@ -27,6 +43,7 @@ html {
       </head>
       <body suppressHydrationWarning>
         <AuthProvider>
+          <Header />
           {children}
         </AuthProvider>
       </body>

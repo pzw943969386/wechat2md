@@ -39,7 +39,7 @@ export class WechatScraper {
     };
   }
 
-  async scrapeArticle(url: string): Promise<string> {
+  async scrapeArticle(url: string): Promise<WeChatArticleData> {
     return new Promise((resolve, reject) => {
       const urlObj = new URL(url);
       const options = {
@@ -63,8 +63,7 @@ export class WechatScraper {
             if (res.statusCode === 200) {
               try {
                 const articleData = this.parseArticleContent(data);
-                const markdown = this.formatArticleAsMarkdown(articleData);
-                resolve(markdown);
+                resolve(articleData);
               } catch (error) {
                 reject(new Error(`Failed to parse content: ${error instanceof Error ? error.message : 'Unknown error'}`));
               }
@@ -77,6 +76,12 @@ export class WechatScraper {
           reject(new Error(`Network error: ${err.message}`));
         });
     });
+  }
+
+  // 保持向后兼容的方法
+  async scrapeArticleToMarkdown(url: string): Promise<string> {
+    const articleData = await this.scrapeArticle(url);
+    return this.formatArticleAsMarkdown(articleData);
   }
 
   private parseArticleContent(html: string): WeChatArticleData {
@@ -99,14 +104,15 @@ export class WechatScraper {
       throw new Error("Content is empty");
     }
 
-    const markdownContent = this.convertHtmlToMarkdown(contentHtml);
+    // 转换HTML为纯正文markdown（不包含标题、作者等元信息）
+    const pureContentMarkdown = this.convertHtmlToMarkdown(contentHtml);
 
     return {
       title,
       author,
       description,
       ogImage,
-      content: markdownContent,
+      content: pureContentMarkdown, // 这里只包含纯正文内容
     };
   }
 
@@ -168,5 +174,10 @@ export class WechatScraper {
     markdown += data.content;
 
     return markdown;
+  }
+
+  // 新增方法：获取完整的 markdown 内容（包含头部信息）
+  formatArticleAsFullMarkdown(data: WeChatArticleData): string {
+    return this.formatArticleAsMarkdown(data);
   }
 }
